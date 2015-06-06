@@ -1,0 +1,16 @@
+{
+  "name": "api-productos",
+  "version": "1.0.0",
+  "description": "API REST de productos con Node.js, Express y MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Miguel Angel",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.12.4",
+    "express": "^4.12.4",
+    "mysql": "^2.7.0"
+  }
+}
