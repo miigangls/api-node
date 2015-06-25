@@ -7,8 +7,28 @@ var router = express.Router();
 
 var db = require('../config/db');
 
-// Listar todos los productos
+// Listar todos los productos (con filtro opcional por nombre)
 router.get('/', function(req, res){
+
+	if(req.query.nombre){
+
+		db.query(
+			'SELECT * FROM productos WHERE nombre LIKE ? ORDER BY id ASC',
+			['%' + req.query.nombre + '%'],
+			function(err, rows){
+
+				if(err){
+					return res.status(500).json({ error: err.message });
+				}
+
+				res.json(rows);
+
+			}
+		);
+
+		return;
+
+	}
 
 	db.query('SELECT * FROM productos ORDER BY id ASC', function(err, rows){
 
