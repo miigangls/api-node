@@ -64,6 +64,10 @@ router.get('/:id', function(req, res){
 // Crear un producto
 router.post('/', function(req, res){
 
+	if(!req.body.nombre || !req.body.precio){
+		return res.status(400).json({ error: 'El nombre y el precio son obligatorios' });
+	}
+
 	var datos = {
 		nombre: req.body.nombre,
 		precio: req.body.precio,
