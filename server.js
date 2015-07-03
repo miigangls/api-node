@@ -29,6 +29,11 @@ app.get('/', function(req, res){
 
 app.use('/productos', productos);
 
+// Cualquier otra ruta responde 404 en JSON
+app.use(function(req, res){
+	res.status(404).json({ error: 'Ruta no encontrada' });
+});
+
 var puerto = process.env.PORT || 3000;
 
 app.listen(puerto, function(){
